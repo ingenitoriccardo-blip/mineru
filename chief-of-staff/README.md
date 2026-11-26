@@ -1,89 +1,95 @@
-# CHIEF OF STAFF AI
-**Your personal executive operating system** — Executive Chief of Staff Agent per lo Smart Factory Lead.
+# PERSONAL CHIEF OF STAFF AI
 
-Non un chatbot a cui fare domande: un assistente che lavora in modo continuativo, con
-memoria strutturata, rituali quotidiani e la regola di **anticipare i problemi**.
+Un solo Chief of Staff, due aree operative distinte, una memoria organizzata.
+Non un GPT che risponde alle domande: un sistema che conosce obiettivi e impegni,
+segnala ciò che richiede attenzione, separa l'importante dall'urgente, prepara
+decisioni e riunioni ed esegue attività operative **solo quando autorizzato**.
 
-## Perimetro scelto
-
-| Domanda | Scelta | Perché |
-|---------|--------|--------|
-| Ruolo | **Full Chief of Staff** | strategia + operations + people + personale, in un unico punto |
-| Piattaforma | **Claude (subito) → Microsoft 365 (operativo)** | Claude con Gmail/Calendar/Drive già connessi; il prompt è portabile su ChatGPT/Copilot |
-| Autonomia | **Proactive** | analizza, segnala, propone; esegue solo con autorizzazione esplicita |
-| Priorità | **Work + Personal** | lavoro primario, personale in un'area separata e riservata |
-
-## Architettura
+## Architettura — Hub & Spoke
 
 ```
-                    ┌──────────────────────────────────────┐
-                    │   CENTRAL INTELLIGENCE · CLAUDE.md    │
-                    │  Priorità · Decisioni · Rischi · Opp. │
-                    └──────────────────┬───────────────────┘
-  ┌───────────┬───────────┬───────────┼───────────┬───────────┬───────────┐
-  Executive   Strategy &   People &    Business    Communi-    Governance
-  Assistant   Execution    Leadership  Intelligence cation     Action tracking
-  /meeting-   /decision-   /one-on-one /weekly-     /follow-up /log
-  prep        brief                    review (KPI)
-                    ┌──────────────────┴───────────────────┐
-                    │  MEMORIA STRUTTURATA · memory/        │
-                    │  priorities · programs · decisions ·  │
-                    │  actions · risks · kpi · people       │
-                    └──────────────────┬───────────────────┘
-                    ┌──────────────────┴───────────────────┐
-                    │  FONTI: Calendar · Email · Drive/     │
-                    │  SharePoint · Power BI (export)       │
-                    └──────────────────────────────────────┘
-       EXECUTIVE DASHBOARD: Daily Briefing · Evening Wrap · Weekly Review · Decision Log
+                         YOU — PRINCIPAL
+                 obiettivi · decisioni · approvazioni
+                                │
+                  ┌─────────────┴─────────────┐
+                  │   00 · CHIEF OF STAFF HQ   │  context · prioritization ·
+                  │       central agent        │  decision intelligence · coordination
+                  └──────┬──────────────┬──────┘
+          OFFICE BRIEF ▲ │ DIRECTIVE    │ DIRECTIVE ▲ OFFICE BRIEF (sanitizzato)
+                  ┌──────┴─────┐  ┌─────┴────────┐
+                  │ 01 · WORK  │  │ 02 · PERSONAL│
+                  │   OFFICE   │  │    OFFICE    │
+                  │ Strategy   │  │ Family       │
+                  │ Smart Fact.│  │ Finance      │
+                  │ OEX / CI   │  │ Home         │
+                  │ Leadership │  │ Health & Fit.│
+                  │ Business KPI│ │ Travel       │
+                  └──────┬─────┘  └─────┬────────┘
+     ┌───────────────────┴──────────────┴───────────────────┐
+     │ SHARED KNOWLEDGE & EXECUTION LAYER                     │
+     │ Memory · Knowledge Base · Calendar · Email ·           │
+     │ Analytics · Automations                                │
+     └────────────────────────────────────────────────────────┘
 ```
 
-## Struttura
+Le due aree condividono il coordinamento ma mantengono **dati e permessi separati**.
+Il collegamento è esplicito: gli Office mandano a HQ un **OFFICE BRIEF** a formato fisso
+(quello Personal è sanitizzato), HQ risponde con **DIRECTIVE**. L'**Action Register** in
+HQ è l'unica lista di impegni.
+
+## Contenuto
 
 ```
 chief-of-staff/
-├── CLAUDE.md                  # istruzioni core (system prompt operativo)
-├── .claude/
-│   ├── agents/chief-of-staff.md
-│   └── commands/              # i rituali: /daily-briefing /evening-wrap /weekly-review
-│                              #   /meeting-prep /decision-brief /one-on-one /follow-up /log /ask-cos /onboarding
-├── memory/                    # la memoria strutturata (source of truth)
-│   ├── priorities.md  decisions.md  actions.md  risks.md  kpi.md  glossary.md  personal.md
-│   ├── programs/              # Smart Factory, Digital Reboot, OEX/CI, Torino–Penang, LEAP
-│   ├── people/                # team e stakeholder (una scheda per persona)
-│   ├── meetings/              # brief e minute
-│   └── reviews/               # archivio daily / evening / weekly
-├── templates/person.md
-├── prompts/system-prompt.md   # versione portabile per ChatGPT / Copilot / Claude Projects
-└── automation/README.md       # scheduling, Power Automate, matrice di autorizzazione
+├── SETUP.md                      ← parti da qui (ChatGPT Projects, 4 fasi)
+├── projects/
+│   ├── 00-HQ/INSTRUCTIONS.md             Master instructions
+│   ├── 01-WORK-OFFICE/INSTRUCTIONS.md    Specialist instructions
+│   └── 02-PERSONAL-OFFICE/INSTRUCTIONS.md
+├── knowledge/                    ← la memoria strutturata (file da caricare)
+│   ├── hq/       00_Profile · 01_Goals · 03_Decision_Log · 04_Action_Register.xlsx ·
+│   │             05_Risks_Opportunities · 06_Routines · reviews/
+│   ├── work/     02_Projects_Work · programs/ · KPI · people/ · meetings/ · Glossary
+│   └── personal/ 02_Projects_Personal · Finance · Family_Home · Health_Travel
+├── prompts/      00_initialize · 10 morning · 11 evening · 12 weekly · 13 monthly ·
+│                 14 alert scan · 20 office sync
+├── AUTOMATION.md                 livelli di autonomia, cadenze, matrice autorizzazioni
+├── CLAUDE.md + .claude/          stessa architettura eseguibile in Claude Code
+│                                 (subagent chief-of-staff / work-office / personal-office)
 ```
 
-## Come si usa
+### 04_Action_Register.xlsx
+- **Actions**: ID · Area · Sub-area · Action · Owner · Due date · Priority · Importance ·
+  Urgency · Status · Origin · Linked decision · Created · Last update · Notes — menu a
+  tendina, rosso = scaduta, giallo = entro 2 giorni, grigio = chiusa.
+- **History**: ogni modifica (vecchio → nuovo valore), per conservare lo storico.
+- **Matrix**: matrice importante/urgente calcolata, scadute, senza owner.
+- **Guide**: regole d'uso.
 
-1. Apri Claude Code nella cartella `chief-of-staff/` (così carica `CLAUDE.md` e i comandi).
-2. **Onboarding (30 minuti, una volta):** `/onboarding` — l'agente
-   ti intervista e compila priorità, programmi, persone chiave, KPI e glossario.
-   Finché la memoria è vuota, l'agente lo dice invece di inventare.
-3. Giornata tipo:
-   - **08:00** `/daily-briefing` — le tre priorità, attenzione richiesta, prep meeting, raccomandazione.
-   - **prima di un meeting** `/meeting-prep Review Operations`
-   - **dopo** `/follow-up Review Operations <appunti>` → minute, azioni, bozza email.
-   - **in qualsiasi momento** `/log decisione …`, `/decision-brief …`, `/one-on-one …`
-   - **18:00** `/evening-wrap` — decisioni prese, completato, aperto, domani.
-   - **venerdì** `/weekly-review`.
+## Operating cadence
+
+| Ciclo | Quando | Prompt |
+|-------|--------|--------|
+| Daily Morning Briefing | 07:30 | `prompts/10_morning_briefing.md` |
+| Daily Evening Review | 20:30 | `prompts/11_evening_review.md` |
+| Weekly Executive Review | domenica 18:00 | `prompts/12_weekly_review.md` |
+| Monthly Strategic Review | 1° del mese | `prompts/13_monthly_review.md` |
+| Event-driven Alerts | all'evento | `prompts/14_alert_scan.md` |
+
+## KPI di progetto (target, non prestazioni garantite)
+
+| KPI | Target iniziale | Come si misura |
+|-----|-----------------|----------------|
+| Priorità critiche identificate | 100% | weekly review: priorità emerse "a sorpresa" = 0 |
+| Impegni con owner e deadline | 100% | `Matrix` → "Senza owner" = 0 |
+| Briefing giornalieri completati | ≥ 90% | file in `knowledge/hq/reviews/` o conteggio manuale |
+| Decisioni documentate | ≥ 95% | decisioni citate nelle review presenti nel Decision Log |
+| Scadenze mancate per mancato monitoraggio | 0 | righe Done dopo la Due date senza alert |
+| Tempo risparmiato | ≥ 3 ore/settimana | stima tua nella monthly review |
 
 ## Regole non negoziabili
-
 - Fatti, `[ipotesi]` e raccomandazioni sempre separati; nessun dato inventato.
-- Nessuna email inviata, invito accettato o risorsa impegnata senza il tuo "invia"/"ok".
-- Note sulle persone e area personale riservate.
-
-## Roadmap
-
-| Fase | Cosa | Risultato |
-|------|------|-----------|
-| 1 — Settimana 1 | Onboarding memoria + rituali manuali | briefing affidabili su dati reali |
-| 2 — Settimana 2-3 | Scheduled tasks (07:45 / 17:50 / venerdì) | l'agente lavora senza essere chiamato |
-| 3 — Mese 2 | Memoria su SharePoint lists + Power Automate | tracker condiviso col team |
-| 4 — Trimestre | Power BI / MES in lettura, agenti specialisti | Chief of Staff che anticipa su dati industriali |
-
-Dettagli in `automation/README.md`.
+- Nessun invio, acquisto, pagamento, condivisione o impegno di risorse senza autorizzazione esplicita.
+- Le informazioni personali non compaiono mai in output professionali.
+- Niente dati aziendali riservati, dati dei dipendenti o informazioni proprietarie senza
+  autorizzazione IT / data protection.

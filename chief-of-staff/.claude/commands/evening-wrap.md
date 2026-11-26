@@ -1,11 +1,11 @@
 ---
-description: Evening wrap-up (18:00) — decisioni prese, completato, aperto, setup di domani
+description: Evening wrap-up (20:30) — decisioni prese, completato, aperto, setup di domani
 ---
 
 Prepara l'**Evening Wrap-up** di oggi. $ARGUMENTS
 
-1. Leggi il daily briefing di oggi (`memory/reviews/<oggi>-daily.md`), `memory/actions.md`,
-   `memory/decisions.md`, i meeting di oggi in `memory/meetings/` e, se connessi,
+1. Leggi il daily briefing di oggi (`knowledge/hq/reviews/<oggi>-daily.md`), `knowledge/hq/04_Action_Register.xlsx`,
+   `knowledge/hq/03_Decision_Log.md`, i meeting di oggi in `knowledge/work/meetings/` e, se connessi,
    calendario di oggi/domani ed email inviate e ricevute oggi.
 2. Chiedimi in **una sola domanda** cosa non risulta dalle fonti
    (es. "Esito del review con Operations?"), poi procedi anche senza risposta.
@@ -23,4 +23,4 @@ EVENING WRAP — <data>
 ```
 
 4. Proponi gli aggiornamenti di memoria come diff (decisions, actions, risks) e applicali
-   dopo il mio ok. Salva il wrap in `memory/reviews/<YYYY-MM-DD>-evening.md`.
+   dopo il mio ok. Salva il wrap in `knowledge/hq/reviews/<YYYY-MM-DD>-evening.md`.

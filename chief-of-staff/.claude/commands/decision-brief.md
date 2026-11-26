@@ -23,4 +23,4 @@ CHALLENGE                 — il miglior argomento contro la mia preferenza dich
 PROSSIMI PASSI            — azione · owner · scadenza · chi va informato
 ```
 
-Quando decido, registra la decisione con `/log decisione …` in `memory/decisions.md`.
+Quando decido, registra la decisione con `/log decisione …` in `knowledge/hq/03_Decision_Log.md`.

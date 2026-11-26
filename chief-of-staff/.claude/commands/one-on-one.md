@@ -5,7 +5,7 @@ argument-hint: <nome della persona>
 
 Prepara il mio 1:1 con **$ARGUMENTS**.
 
-Leggi `memory/people/<persona>.md`, le azioni aperte che la coinvolgono in `actions.md`,
+Leggi `knowledge/work/people/<persona>.md`, le azioni aperte che la coinvolgono in `04_Action_Register`,
 i programmi di cui è owner, le note dei 1:1 precedenti, e (se connesse) le email recenti.
 
 ```

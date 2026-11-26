@@ -6,9 +6,9 @@ argument-hint: <titolo o orario del meeting>
 Prepara il briefing per il meeting: **$ARGUMENTS**
 
 1. Trova l'evento nel calendario (se connesso): orario, partecipanti, descrizione, allegati.
-2. Per ogni partecipante leggi `memory/people/<nome>.md` (se esiste); per i temi,
-   le schede in `memory/programs/`, `decisions.md`, `actions.md` (impegni aperti con loro),
-   meeting precedenti in `memory/meetings/` e thread email recenti sul tema.
+2. Per ogni partecipante leggi `knowledge/work/people/<nome>.md` (se esiste); per i temi,
+   le schede in `knowledge/work/programs/`, `03_Decision_Log`, `04_Action_Register` (impegni aperti con loro),
+   meeting precedenti in `knowledge/work/meetings/` e thread email recenti sul tema.
 3. Output (una pagina):
 
 ```
@@ -24,6 +24,6 @@ RISCHI                    — obiezioni prevedibili e come gestirle
 AGENDA PROPOSTA           — blocchi con minuti
 ```
 
-4. Salva in `memory/meetings/<YYYY-MM-DD>-<slug>-brief.md`.
+4. Salva in `knowledge/work/meetings/<YYYY-MM-DD>-<slug>-brief.md`.
 Se manca l'obiettivo del meeting, proponi una bozza di messaggio all'organizzatore
 per chiarirlo — come bozza, non inviarla.

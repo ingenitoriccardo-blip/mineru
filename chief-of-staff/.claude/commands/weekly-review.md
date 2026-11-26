@@ -1,11 +1,11 @@
 ---
-description: Weekly Executive Review (venerdì) — programmi, KPI, persone, prossima settimana
+description: Weekly Executive Review (domenica 18:00) — programmi, KPI, persone, prossima settimana
 ---
 
 Prepara la **Weekly Executive Review**. $ARGUMENTS
 
 ## Fonti
-Tutta `memory/` (in particolare i daily/evening della settimana in `memory/reviews/`),
+Tutta `knowledge/` (in particolare i daily/evening della settimana in `knowledge/hq/reviews/`),
 calendario della prossima settimana, documenti di programma aggiornati (se connessi).
 
 ## Output
@@ -28,5 +28,5 @@ EXECUTIVE SUMMARY        — 3 righe: come è andata, cosa cambia, dove interven
 CHALLENGE                — un'assunzione o abitudine che secondo te sto sbagliando
 ```
 
-Salva in `memory/reviews/<YYYY>-W<nn>-weekly.md`. Proponi l'aggiornamento di
-`memory/priorities.md` per la settimana successiva.
+Salva in `knowledge/hq/reviews/<YYYY>-W<nn>-weekly.md`. Proponi l'aggiornamento di
+`knowledge/hq/01_Goals.md` per la settimana successiva.

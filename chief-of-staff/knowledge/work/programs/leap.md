@@ -1,4 +1,4 @@
-# Programma — Torino–Penang: performance e armonizzazione
+# Programma — LEAP
 
 > Aggiornato: [data] · Fonte: [ ]
 
@@ -15,10 +15,10 @@
 |---|-----------|---------------|--------------|-------|------------|-------|
 
 ## Rischi e blocchi aperti
-- (riferimento a ID in `risks.md`)
+- (riferimento a ID in `../../hq/05_Risks_Opportunities.md`)
 
 ## Decisioni collegate
-- (riferimento a ID in `decisions.md`)
+- (riferimento a ID in `../../hq/03_Decision_Log.md`)
 
 ## Stakeholder chiave
 - 
